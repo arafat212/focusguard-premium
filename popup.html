@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সেটিংস - ফোকাস গার্ড প্রিমিয়াম</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            opacity: 0.8;
+            font-size: 16px;
+        }
+
+        /* Settings Cards */
+        .settings-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .setting-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .setting-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        select, input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #28a745;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #dc3545, #e83e8c);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .developer {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .version {
+            font-size: 12px;
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header fade-in">
+            <div class="logo">
+                <h1>ফোকাস গার্ড</h1>
+                <span class="premium-badge">প্রিমিয়াম</span>
+            </div>
+            <p class="subtitle">আপনার প্রোডাক্টিভিটি বাড়ানোর জন্য পাওয়ারফুল সেটিংস</p>
+        </div>
+
+        <!-- Settings Grid -->
+        <div class="settings-grid">
+            <!-- Security Settings -->
+            <div class="setting-card fade-in">
+                <div class="card-header">
+                    <span class="card-icon">🛡️</span>
+                    <h2 class="card-title">সিকিউরিটি সেটিংস</h2>
+                </div>
+                
+                <div class="form-group">
+                    <label for="securityLevel">সিকিউরিটি লেভেল</label>
+                    <select id="securityLevel">
+                        <option value="low">লো - শুধু মূল ডোমেইন ব্লক</option>
+                        <option value="medium">মিডিয়াম - সাবডোমেইন সহ ব্লক</option>
+                        <option value="high">হাই - স্ট্রিক্ট ব্লকিং</option>
+                        <option value="maximum">সর্বোচ্চ - এডভান্সড প্রোটেকশন</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="blockMethod">ব্লকিং মেথড</label>
+                    <select id="blockMethod">
+                        <option value="redirect">রিডাইরেক্ট টু ব্লক পেজ</option>
+                        <option value="close">ট্যাব অটো ক্লোজ</option>
+                        <option value="warning">ওয়ার্নিং মেসেজ শো</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="deepBlocking" checked>
+                    <label for="deepBlocking">ডিপ ব্লকিং (সব সাবডোমেইন ব্লক)</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="incognitoBlocking">
+                    <label for="incognitoBlocking">ইনকগনিটো মোডেও ব্লক করুন</label>
+                </div>
+            </div>
+
+            <!-- Focus Settings -->
+            <div class="setting-card fade-in">
+                <div class="card-header">
+                    <span class="card-icon">⏰</span>
+                    <h2 class="card-title">ফোকাস সেটিংস</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="autoStart">অটো-স্টার্ট টাইম (মিনিট)</label>
+                    <input type="number" id="autoStart" min="0" max="480" value="0" placeholder="0 = অটো-স্টার্ট নাই">
+                </div>
+
+                <div class="form-group">
+                    <label for="breakInterval">ব্রেক ইন্টারভাল (মিনিট)</label>
+                    <input type="number" id="breakInterval" min="0" max="180" value="45">
+                </div>
+
+                <div class="form-group">
+                    <label for="breakDuration">ব্রেক সময় (মিনিট)</label>
+                    <input type="number" id="breakDuration" min="1" max="30" value="5">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="soundNotifications" checked>
+                    <label for="soundNotifications">সাউন্ড নোটিফিকেশন</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="desktopNotifications" checked>
+                    <label for="desktopNotifications">ডেস্কটপ নোটিফিকেশন</label>
+                </div>
+            </div>
+
+            <!-- Appearance Settings -->
+            <div class="setting-card fade-in">
+                <div class="card-header">
+                    <span class="card-icon">🎨</span>
+                    <h2 class="card-title">অ্যাপিয়ারেন্স সেটিংস</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="theme">থিম সিলেক্ট করুন</label>
+                    <select id="theme">
+                        <option value="dark">ডার্ক থিম</option>
+                        <option value="light">লাইট থিম</option>
+                        <option value="blue">ব্লু থিম</option>
+                        <option value="green">গ্রিন থিম</option>
+                        <option value="purple">পার্পল থিম</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="language">ভাষা</label>
+                    <select id="language">
+                        <option value="bn">বাংলা</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="animations" checked>
+                    <label for="animations">এনিমেশন সক্ষম করুন</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="compactView">
+                    <label for="compactView">কম্প্যাক্ট ভিউ</label>
+                </div>
+            </div>
+
+            <!-- Advanced Settings -->
+            <div class="setting-card fade-in">
+                <div class="card-header">
+                    <span class="card-icon">⚡</span>
+                    <h2 class="card-title">এডভান্সড সেটিংস</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyUses">দৈনিক জরুরী বাটন ব্যবহার</label>
+                    <input type="number" id="emergencyUses" min="1" max="5" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="sessionTimeout">সেশন টাইমআউট (মিনিট)</label>
+                    <input type="number" id="sessionTimeout" min="1" max="60" value="5">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="autoResume" checked>
+                    <label for="autoResume">অটো রিজিউম সেশন</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="strictMode">
+                    <label for="strictMode">স্ট্রিক্ট মোড (নো বাইপাস)</label>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="exportData">
+                    <label for="exportData">ডেটা ব্যাকআপ অটো সেভ</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="setting-card fade-in">
+            <div class="card-header">
+                <span class="card-icon">📊</span>
+                <h2 class="card-title">আপনার স্ট্যাটিস্টিক্স</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="totalSessions">0</span>
+                    <span class="stat-label">মোট সেশন</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="totalTime">0h</span>
+                    <span class="stat-label">মোট সময়</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="sitesBlocked">0</span>
+                    <span class="stat-label">ব্লক করা সাইট</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-value" id="productivity">0%</span>
+                    <span class="stat-label">প্রোডাক্টিভিটি</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="setting-card fade-in">
+            <div class="card-header">
+                <span class="card-icon">🔧</span>
+                <h2 class="card-title">একশনস</h2>
+            </div>
+            
+            <div>
+                <button class="btn btn-primary" onclick="saveSettings()">সেটিংস সেভ করুন</button>
+                <button class="btn btn-secondary" onclick="resetSettings()">ডিফল্ট সেট করুন</button>
+                <button class="btn btn-secondary" onclick="exportData()">ডেটা এক্সপোর্ট</button>
+                <button class="btn btn-secondary" onclick="importData()">ডেটা ইম্পোর্ট</button>
+                <button class="btn btn-danger" onclick="clearAllData()">সমস্ত ডেটা ক্লিয়ার</button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer fade-in">
+            <div class="developer">ডেভেলপার: Arafat Rahman</div>
+            <div class="version">ভার্সন 1.0.0 | ফোকাস গার্ড প্রিমিয়াম</div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>
